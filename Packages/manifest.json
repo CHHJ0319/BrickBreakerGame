@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.stardustatelier.jokergamekit": "https://github.com/CHHJ0319/JokerGameKit.git?path=/Packages/com.stardustatelier.jokergamekit",
     "com.unity.ai.assistant": "2.23.0-pre.1",
     "com.unity.ai.inference": "2.6.1",
     "com.unity.ai.navigation": "2.0.16",
@@ -12,6 +13,7 @@
     "com.unity.render-pipelines.universal": "17.3.0",
     "com.unity.test-framework": "1.6.0",
     "com.unity.timeline": "1.8.13",
+    "com.unity.toonshader": "0.13.0-preview",
     "com.unity.ugui": "2.0.0",
     "com.unity.visualscripting": "1.9.12",
     "com.unity.modules.accessibility": "1.0.0",
