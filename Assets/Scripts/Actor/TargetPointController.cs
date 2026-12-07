@@ -7,7 +7,21 @@ namespace Actor
         [SerializeField] private bool useSmoothing = false;
         [SerializeField] private float smoothSpeed = 15f;
 
-        public void TrackMousePosition(Vector3 targetPosition)
+        private SpriteRenderer spriteRenderer;
+
+        private void Awake()
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+
+            if (spriteRenderer == null)
+            {
+                return;
+            }
+
+            SetVisible(false);
+        }
+
+        public void UpdateTargetPoint(Vector3 targetPosition)
         {
             if (useSmoothing)
             {
@@ -21,6 +35,11 @@ namespace Actor
             {
                 transform.position = targetPosition;
             }
+        }
+
+        public void SetVisible(bool isVisible)
+        {
+            spriteRenderer.enabled = isVisible;
         }
     }
 }

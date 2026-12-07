@@ -1,10 +1,12 @@
+using JGK.Actor;
 using UnityEngine;
 
 namespace Actor.Player
 {
     public class PlayerController : JGK.Actor.Player.PlayerController
     {
-        public Actor.TargetPointController targetPoint;
+        public Actor.TargetPointController targetPointController;
+        public Actor.AimLineController aimLineController;
 
         private bool isAiming = false;
 
@@ -31,12 +33,14 @@ namespace Actor.Player
             if (inputHandler.IsDragging)
             {
                 isAiming = true;
-                MoveTargetPoint();
+                SetAimVisible(true);
+                UpdateAiming();
                 UpdateRotaion();
             }
             else
             {
                 isAiming = false;
+                SetAimVisible(false);
             }
         }
 
@@ -48,9 +52,8 @@ namespace Actor.Player
                 new Vector3(point.x, point.y, Camera.main.transform.position.y)
             );
 
-            Vector3 targetPosition = worldPoint;
-            targetPosition.y = 0f;
-            targetPosition.z = 0f;
+            Vector3 targetPosition = actorController.GetPosition();
+            targetPosition.x = worldPoint.x;
 
             actorController.Move(targetPosition, false);
         }
@@ -63,11 +66,11 @@ namespace Actor.Player
                 new Vector3(point.x, point.y, Camera.main.transform.position.y)
             );
 
-            Vector3 targetPosition = worldPoint;
-            targetPosition.y = 0f;
-            if(!isAiming)
+            Vector3 targetPosition = actorController.GetPosition();
+            targetPosition.x = worldPoint.x;
+            if (isAiming)
             {
-                targetPosition.z = 0f;
+                targetPosition.z = worldPoint.z;
             }
 
             Vector3 direction = targetPosition - actorController.GetPosition();
@@ -75,8 +78,13 @@ namespace Actor.Player
             actorController.Rotate(direction);
         }
 
-        private void MoveTargetPoint()
+        private void UpdateAiming()
         {
+            if (targetPointController == null || aimLineController == null)
+            {
+                return;
+            }
+
             Vector2 point = inputHandler.PointInput;
 
             Vector3 worldPoint = Camera.main.ScreenToWorldPoint(
@@ -86,7 +94,14 @@ namespace Actor.Player
             Vector3 targetPosition = worldPoint;
             targetPosition.y = 0.5f;
 
-            targetPoint.TrackMousePosition(targetPosition);
+            targetPointController.UpdateTargetPoint(targetPosition);
+            aimLineController.UpdateAimLine(actorController.GetPosition(), targetPosition);
+        }
+
+        private void SetAimVisible(bool isVisible)
+        {
+            targetPointController.SetVisible(isVisible);
+            aimLineController.SetVisible(isVisible);
         }
     }
 }
