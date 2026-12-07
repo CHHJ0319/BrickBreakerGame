@@ -741,7 +741,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3017281571548568802, guid: 03c4938899bd9ea43aab9fe7a17581ef, type: 3}
       propertyPath: m_Name
-      value: PlayerControllerPrefab
+      value: PlayerController
       objectReference: {fileID: 0}
     - target: {fileID: 3413003721083580104, guid: 03c4938899bd9ea43aab9fe7a17581ef, type: 3}
       propertyPath: m_Actions
