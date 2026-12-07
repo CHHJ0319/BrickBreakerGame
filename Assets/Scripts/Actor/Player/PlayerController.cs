@@ -6,11 +6,14 @@ namespace Actor.Player
     {
         public Actor.TargetPointController targetPoint;
 
+        private bool isAiming = false;
+
         protected override void OnEnable()
         {
             base.OnEnable();
 
             inputHandler.Clicked += UpdateMovement;
+            inputHandler.Clicked += UpdateRotaion;
         }
 
         protected override void OnDisable()
@@ -18,6 +21,7 @@ namespace Actor.Player
             base.OnDisable();
 
             inputHandler.Clicked -= UpdateMovement;
+            inputHandler.Clicked -= UpdateRotaion;
         }
 
         protected override void Update()
@@ -26,7 +30,13 @@ namespace Actor.Player
 
             if (inputHandler.IsDragging)
             {
+                isAiming = true;
                 MoveTargetPoint();
+                UpdateRotaion();
+            }
+            else
+            {
+                isAiming = false;
             }
         }
 
@@ -38,14 +48,33 @@ namespace Actor.Player
                 new Vector3(point.x, point.y, Camera.main.transform.position.y)
             );
 
-            Vector3 targetPosition = actorController.GetPosition();
-            targetPosition.x = worldPoint.x;
+            Vector3 targetPosition = worldPoint;
+            targetPosition.y = 0f;
+            targetPosition.z = 0f;
+
+            actorController.Move(targetPosition, false);
+        }
+
+        protected override void UpdateRotaion()
+        {
+            Vector2 point = inputHandler.PointInput;
+
+            Vector3 worldPoint = Camera.main.ScreenToWorldPoint(
+                new Vector3(point.x, point.y, Camera.main.transform.position.y)
+            );
+
+            Vector3 targetPosition = worldPoint;
+            targetPosition.y = 0f;
+            if(!isAiming)
+            {
+                targetPosition.z = 0f;
+            }
 
             Vector3 direction = targetPosition - actorController.GetPosition();
 
-            actorController.Move(targetPosition, false);
             actorController.Rotate(direction);
         }
+
         private void MoveTargetPoint()
         {
             Vector2 point = inputHandler.PointInput;
