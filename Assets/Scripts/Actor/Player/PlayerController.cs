@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Actor.Player
 {
-    public class TopDownViewPlayerController : JGK.Actor.Player.PlayerController
+    public class PlayerController : JGK.Actor.Player.PlayerController
     {
         protected override void OnEnable()
         {
