@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3064266536281351857}
   - component: {fileID: 5223210328230704884}
   - component: {fileID: 3492975737014300029}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BallPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
