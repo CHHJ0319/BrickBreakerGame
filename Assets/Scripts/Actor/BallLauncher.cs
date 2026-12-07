@@ -1,20 +1,28 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Actor
 {
     public class BallLauncher : MonoBehaviour
     {
-        [SerializeField] private BallController ball;
         [SerializeField] private float launchSpeed = 10.0f;
 
-        public void LaunchBall(Vector3 targetPoint)
+        [SerializeField] private List<BallController> balls = new List<BallController>();
+
+        public void LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
         {
-            ball.Lauch(targetPoint, launchSpeed);
+            foreach (BallController ball in balls)
+            {
+                ball.Lauch(targetPoint, launchPoint, launchSpeed);
+            }
         }
 
         public void ResetBall(Vector3 position)
         {
-            ball.ResetBallState(position);
+            foreach (BallController ball in balls)
+            {
+                ball.ResetBallState(position);
+            }
         }
     }
 }

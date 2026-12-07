@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 namespace Actor.Player
@@ -122,8 +123,10 @@ namespace Actor.Player
                 return;
             }
 
+            Vector3 launchPoint = actorController.GetPosition();
+            launchPoint.y = 0.3f;
             targetPoint.y = 0.3f;
-            ballLauncher.LaunchBall(targetPoint);
+            ballLauncher.LaunchBall(targetPoint, launchPoint);
         }
     }
 }

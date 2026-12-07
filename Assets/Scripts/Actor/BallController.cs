@@ -24,8 +24,9 @@ namespace Actor
             }
         }
 
-        public void Lauch(Vector3 targetPoint, float speed)
+        public void Lauch(Vector3 targetPoint, Vector3 launchPoint, float speed)
         {
+            transform.position = launchPoint;
             Vector3 direction = targetPoint - transform.position;
 
             if (direction == Vector3.zero)

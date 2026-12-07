@@ -198,15 +198,6 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7279669149039914364, guid: e7e932d83dc3945449cbc87cf7cbb1be, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1758164646}
-    - targetCorrespondingSourceObject: {fileID: 7279669149039914364, guid: e7e932d83dc3945449cbc87cf7cbb1be, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1446656645}
-    - targetCorrespondingSourceObject: {fileID: 7279669149039914364, guid: e7e932d83dc3945449cbc87cf7cbb1be, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 65599471}
     - targetCorrespondingSourceObject: {fileID: 239100130249629778, guid: e7e932d83dc3945449cbc87cf7cbb1be, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1848066477}
@@ -258,7 +249,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1380940375}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &65599472
 MonoBehaviour:
@@ -272,8 +263,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ca08bc55f305ca4ca70e486551758d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actor.BallLauncher
-  ball: {fileID: 259219943}
   launchSpeed: 10
+  balls:
+  - {fileID: 259219943}
 --- !u!114 &259219943 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7788438749031273319, guid: 3daa2b904d41d784db18589dd3292e03, type: 3}
@@ -743,11 +735,6 @@ Transform:
   - {fileID: 916598633}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &1380940375 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7279669149039914364, guid: e7e932d83dc3945449cbc87cf7cbb1be, type: 3}
-  m_PrefabInstance: {fileID: 16906189}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1446656644
 GameObject:
   m_ObjectHideFlags: 0
@@ -779,7 +766,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1380940375}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!120 &1446656646
 LineRenderer:
@@ -1080,10 +1067,10 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0.5, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.20000003, z: 0}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1380940375}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &1758164647
 MonoBehaviour:
@@ -6975,6 +6962,9 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 1698693866}
+  - {fileID: 1758164646}
+  - {fileID: 1446656645}
+  - {fileID: 65599471}
   - {fileID: 16906189}
   - {fileID: 1000915954}
   - {fileID: 7620205172307152155}
