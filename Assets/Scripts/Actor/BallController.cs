@@ -1,3 +1,5 @@
+using JGK.Actor;
+using TMPro;
 using UnityEngine;
 
 namespace Actor
@@ -22,12 +24,26 @@ namespace Actor
             }
         }
 
-        public void Lauch(Vector3 direction, float speed)
+        public void Lauch(Vector3 targetPoint, float speed)
         {
+            Vector3 direction = targetPoint - transform.position;
+
+            if (direction == Vector3.zero)
+            {
+                direction = Vector3.forward;
+            }
+
             currentVelocity = direction.normalized * speed;
             rb.linearVelocity = currentVelocity;
 
             isLaunched = true;
+        }
+
+        public void ResetBallState(Vector3 position)
+        {
+            isLaunched = false;
+            rb.linearVelocity = Vector3.zero;
+            transform.position = position;
         }
 
         private void MaintainSpeed()

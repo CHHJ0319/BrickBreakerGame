@@ -22,6 +22,8 @@ namespace Actor
 
         public void UpdateAimLine(Vector3 startPos, Vector3 endPos)
         {
+            startPos.y = 0.5f;
+            endPos.y = 0.5f;
             lineRenderer.SetPosition(0, startPos);
             lineRenderer.SetPosition(1, endPos);
         }

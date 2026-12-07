@@ -1,14 +1,22 @@
-using JGK.Actor;
 using UnityEngine;
 
 namespace Actor.Player
 {
     public class PlayerController : JGK.Actor.Player.PlayerController
     {
-        public Actor.TargetPointController targetPointController;
-        public Actor.AimLineController aimLineController;
+        public TargetPointerController targetPointerController;
+        public AimLineController aimLineController;
+        public BallLauncher ballLauncher;
 
         private bool isAiming = false;
+        private Vector3 targetPoint;
+
+        protected override void Awake()
+        {
+            base.Awake();
+
+            targetPoint = Vector3.zero;
+        }
 
         protected override void OnEnable()
         {
@@ -16,6 +24,7 @@ namespace Actor.Player
 
             inputHandler.Clicked += UpdateMovement;
             inputHandler.Clicked += UpdateRotaion;
+            inputHandler.DragEnded += LaunchBall;
         }
 
         protected override void OnDisable()
@@ -24,6 +33,8 @@ namespace Actor.Player
 
             inputHandler.Clicked -= UpdateMovement;
             inputHandler.Clicked -= UpdateRotaion;
+            inputHandler.DragEnded -= LaunchBall;
+
         }
 
         protected override void Update()
@@ -80,7 +91,7 @@ namespace Actor.Player
 
         private void UpdateAiming()
         {
-            if (targetPointController == null || aimLineController == null)
+            if (targetPointerController == null || aimLineController == null)
             {
                 return;
             }
@@ -91,17 +102,28 @@ namespace Actor.Player
                 new Vector3(point.x, point.y, Camera.main.transform.position.y)
             );
 
-            Vector3 targetPosition = worldPoint;
-            targetPosition.y = 0.5f;
+            targetPoint = worldPoint;
+            targetPoint.y = 0.5f;
 
-            targetPointController.UpdateTargetPoint(targetPosition);
-            aimLineController.UpdateAimLine(actorController.GetPosition(), targetPosition);
+            targetPointerController.UpdateTargetPoint(targetPoint);
+            aimLineController.UpdateAimLine(actorController.GetPosition(), targetPoint);
         }
 
         private void SetAimVisible(bool isVisible)
         {
-            targetPointController.SetVisible(isVisible);
+            targetPointerController.SetVisible(isVisible);
             aimLineController.SetVisible(isVisible);
+        }
+
+        private void LaunchBall()
+        {
+            if (ballLauncher == null)
+            {
+                return;
+            }
+
+            targetPoint.y = 0.3f;
+            ballLauncher.LaunchBall(targetPoint);
         }
     }
 }

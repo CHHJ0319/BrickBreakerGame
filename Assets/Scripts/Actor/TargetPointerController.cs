@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Actor
 {
-    public class TargetPointController : MonoBehaviour
+    public class TargetPointerController : MonoBehaviour
     {
         [SerializeField] private bool useSmoothing = false;
         [SerializeField] private float smoothSpeed = 15f;
