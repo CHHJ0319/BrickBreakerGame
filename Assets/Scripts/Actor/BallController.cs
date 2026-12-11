@@ -1,5 +1,3 @@
-using JGK.Actor;
-using TMPro;
 using UnityEngine;
 
 namespace Actor
