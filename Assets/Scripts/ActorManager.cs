@@ -58,16 +58,17 @@ public class ActorManager : MonoBehaviour
         }
     }
 
-    //public bool AreAllBallsStopped()
-    //{
-    //    foreach (BallController ball in balls)
-    //    {
-    //        if (ball.IsLaunched)
-    //            return false;
-    //    }
+    public bool AreAllBallsStopped()
+    {
+        foreach (BallController ball in balls)
+        {
+            if (ball.IsLaunched)
+                return false;
+        }
 
-    //    return true;
-    //}
+        isBallLaunched = false;
+        return true;
+    }
     #endregion
 
     #region Brick Functions

@@ -31,9 +31,9 @@ public class TurnManager : MonoBehaviour
         yield return StandbyPhaseRoutine();
         yield return MainPhaseRoutine();
         yield return BattlePhaseRoutine();
-        //yield return ResultPhaseRoutine();
+        yield return ResultPhaseRoutine();
 
-        //EndTurn();
+        EndTurn();
     }
 
     private IEnumerator StandbyPhaseRoutine()
@@ -51,7 +51,7 @@ public class TurnManager : MonoBehaviour
     private IEnumerator BattlePhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Battle);
-        yield return new WaitUntil(() => ActorManager.Instance.IsBallLaunched);
+        yield return new WaitUntil(() => ActorManager.Instance.AreAllBallsStopped());
     }
 
     private IEnumerator ResultPhaseRoutine()

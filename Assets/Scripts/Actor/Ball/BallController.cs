@@ -10,6 +10,7 @@ namespace Actor.Ball
         private Rigidbody rb;
 
         private bool isLaunched;
+        public bool IsLaunched => isLaunched;
         private bool canStopByBallStopper;
 
         private Vector3 currentVelocity;
