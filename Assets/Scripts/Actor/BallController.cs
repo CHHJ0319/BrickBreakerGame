@@ -12,16 +12,20 @@ namespace Actor
 
         private Rigidbody rb;
 
-        [SerializeField] private bool isLaunched;
+        private bool isLaunched;
         private Vector3 currentVelocity;
         private int ballStopperLayer;
-        private bool hasPassedBallStopper;
+        private int wallLayer;
+        private int brickLayer;
+        [SerializeField] private bool canStopByBallStopper;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
          
             ballStopperLayer = LayerMask.NameToLayer("BallStopper");
+            wallLayer = LayerMask.NameToLayer("Wall");
+            brickLayer = LayerMask.NameToLayer("Brick");
         }
 
         private void FixedUpdate()
@@ -35,15 +39,14 @@ namespace Actor
 
         private void OnCollisionEnter(Collision collision)
         {
-            if (collision.gameObject.layer == ballStopperLayer)
-            {
-                Debug.Log("BallStopper와 첫 충돌 발생!");
-                if (!hasPassedBallStopper)
-                {
-                    hasPassedBallStopper = true;
-                    return;
-                }
+            int layer = collision.gameObject.layer;
 
+            if (layer == wallLayer || layer == brickLayer)
+            {
+                canStopByBallStopper = true;
+            }
+            else if (layer == ballStopperLayer && canStopByBallStopper)
+            {
                 Stop();
             }
         }
@@ -75,7 +78,7 @@ namespace Actor
         private void Stop()
         {
             isLaunched = false;
-            hasPassedBallStopper = false;
+            canStopByBallStopper = false;
 
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
