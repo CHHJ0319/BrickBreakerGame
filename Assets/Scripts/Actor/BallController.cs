@@ -6,14 +6,22 @@ namespace Actor
 {
     public class BallController : MonoBehaviour
     {
+        [SerializeField, Range(0.05f, 0.5f)]
+        private float minVerticalRatio = 0.2f;
+        private float lastVerticalSign = 1f;
+
         private Rigidbody rb;
 
-        private Vector3 currentVelocity;
         [SerializeField] private bool isLaunched;
+        private Vector3 currentVelocity;
+        private int ballStopperLayer;
+        private bool hasPassedBallStopper;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
+         
+            ballStopperLayer = LayerMask.NameToLayer("BallStopper");
         }
 
         private void FixedUpdate()
@@ -21,6 +29,22 @@ namespace Actor
             if (isLaunched)
             {
                 MaintainSpeed();
+                MaintainMinimumAngle();
+            }
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (collision.gameObject.layer == ballStopperLayer)
+            {
+                Debug.Log("BallStopper와 첫 충돌 발생!");
+                if (!hasPassedBallStopper)
+                {
+                    hasPassedBallStopper = true;
+                    return;
+                }
+
+                Stop();
             }
         }
 
@@ -29,21 +53,14 @@ namespace Actor
             transform.position = launchPoint;
             Vector3 direction = targetPoint - transform.position;
 
-            if (direction == Vector3.zero)
-            {
-                direction = Vector3.forward;
-            }
-
             currentVelocity = direction.normalized * speed;
             rb.linearVelocity = currentVelocity;
 
             isLaunched = true;
         }
 
-        public void ResetBallState(Vector3 position)
+        public void Move(Vector3 position)
         {
-            isLaunched = false;
-            rb.linearVelocity = Vector3.zero;
             transform.position = position;
         }
 
@@ -55,13 +72,40 @@ namespace Actor
             }
         }
 
-        private void OnCollisionEnter(Collision collision)
+        private void Stop()
         {
-            ContactPoint contact = collision.GetContact(0);
+            isLaunched = false;
+            hasPassedBallStopper = false;
 
-            Debug.Log($"충돌 대상: {collision.gameObject.name}");
-            Debug.Log($"충돌 법선: {contact.normal}");
-            Debug.Log($"충돌 직후 속도: {rb.linearVelocity}");
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        private void MaintainMinimumAngle()
+        {
+            Vector3 velocity = rb.linearVelocity;
+
+            if (velocity.sqrMagnitude < 0.0001f)
+                return;
+
+            if (Mathf.Abs(velocity.z) > 0.001f)
+            {
+                lastVerticalSign = Mathf.Sign(velocity.z);
+            }
+
+            Vector3 direction = velocity.normalized;
+
+            if (Mathf.Abs(direction.z) < minVerticalRatio)
+            {
+                float x = Mathf.Sign(direction.x) *
+                          Mathf.Sqrt(1f - minVerticalRatio * minVerticalRatio);
+
+                float z = lastVerticalSign * minVerticalRatio;
+
+                direction = new Vector3(x, 0f, z);
+
+                rb.linearVelocity = direction * velocity.magnitude;
+            }
         }
     }
 }

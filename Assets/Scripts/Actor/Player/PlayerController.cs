@@ -11,6 +11,7 @@ namespace Actor.Player
 
         private bool isAiming = false;
         private Vector3 targetPoint;
+        private Vector3 launchPoint;
 
         protected override void Awake()
         {
@@ -25,6 +26,7 @@ namespace Actor.Player
 
             inputHandler.Clicked += UpdateMovement;
             inputHandler.Clicked += UpdateRotaion;
+            inputHandler.DragStarted += ResetBall;
             inputHandler.DragEnded += LaunchBall;
         }
 
@@ -34,6 +36,7 @@ namespace Actor.Player
 
             inputHandler.Clicked -= UpdateMovement;
             inputHandler.Clicked -= UpdateRotaion;
+            inputHandler.DragStarted -= ResetBall;
             inputHandler.DragEnded -= LaunchBall;
 
         }
@@ -123,10 +126,17 @@ namespace Actor.Player
                 return;
             }
 
-            Vector3 launchPoint = actorController.GetPosition();
-            launchPoint.y = 0.3f;
             targetPoint.y = 0.3f;
+
             ballLauncher.LaunchBall(targetPoint, launchPoint);
+        }
+
+        public void ResetBall()
+        {
+            launchPoint = actorController.GetPosition();
+            launchPoint.y = 0.3f;
+
+            ballLauncher.ResetBall(launchPoint);
         }
     }
 }

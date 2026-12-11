@@ -4,8 +4,6 @@ namespace Actor
 {
     public class AimLineController : MonoBehaviour
     {
-        [SerializeField] private float maxLineLength = 15f;
-
         private LineRenderer lineRenderer;
 
         private void Awake()

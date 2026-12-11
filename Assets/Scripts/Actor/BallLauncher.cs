@@ -21,7 +21,7 @@ namespace Actor
         {
             foreach (BallController ball in balls)
             {
-                ball.ResetBallState(position);
+                ball.Move(position);
             }
         }
     }

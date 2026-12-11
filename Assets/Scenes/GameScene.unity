@@ -292,7 +292,7 @@ GameObject:
   - component: {fileID: 274781908}
   - component: {fileID: 274781907}
   - component: {fileID: 274781906}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: BallStopper
   m_TagString: Untagged
   m_Icon: {fileID: 0}
