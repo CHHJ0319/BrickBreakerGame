@@ -28,7 +28,7 @@ namespace Actor.Player
             inputHandler.DragStarted += ResetBall;
             inputHandler.DragEnded += LaunchBall;
 
-            inputHandler.InteractPerformed += ActorManager.Instance.MoveBrickRows;
+            //inputHandler.InteractPerformed += ActorManager.Instance.MoveBrickRows;
         }
 
         protected override void OnDisable()

@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class ActorManager : MonoBehaviour
@@ -24,7 +25,6 @@ public class ActorManager : MonoBehaviour
         Instance = this;
     }
 
-
     #region Brick Functions
     private void InitializeBrickRow(Transform row)
     {
@@ -35,7 +35,7 @@ public class ActorManager : MonoBehaviour
         }
     }
 
-    public void MoveBrickRows()
+    public IEnumerator UpdateBrickRows()
     {
         foreach (Transform row in brickRows)
         {
@@ -63,6 +63,8 @@ public class ActorManager : MonoBehaviour
                 //}
             }
         }
+
+        yield return null;
     }
     #endregion
 }
