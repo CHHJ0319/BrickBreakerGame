@@ -1,21 +1,23 @@
 using UnityEngine;
 
-namespace Actor
+namespace Actor.Ball
 {
     public class BallController : MonoBehaviour
     {
         [SerializeField, Range(0.05f, 0.5f)]
         private float minVerticalRatio = 0.2f;
-        private float lastVerticalSign = 1f;
 
         private Rigidbody rb;
 
         private bool isLaunched;
-        private Vector3 currentVelocity;
+        private bool canStopByBallStopper;
+
         private int ballStopperLayer;
         private int wallLayer;
         private int brickLayer;
-        [SerializeField] private bool canStopByBallStopper;
+
+        private Vector3 currentVelocity;
+        private float lastVerticalSign = 1f;
 
         private void Awake()
         {

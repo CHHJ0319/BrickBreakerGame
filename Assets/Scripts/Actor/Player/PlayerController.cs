@@ -6,7 +6,7 @@ namespace Actor.Player
     {
         public TargetPointerController targetPointerController;
         public AimLineController aimLineController;
-        public BallLauncher ballLauncher;
+        public Actor.Ball.BallLauncher ballLauncher;
 
         private bool isAiming = false;
         private Vector3 targetPoint;
