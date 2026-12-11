@@ -9,7 +9,7 @@ namespace Actor
         private Rigidbody rb;
 
         private Vector3 currentVelocity;
-        private bool isLaunched;
+        [SerializeField] private bool isLaunched;
 
         private void Awake()
         {
@@ -49,7 +49,19 @@ namespace Actor
 
         private void MaintainSpeed()
         {
-            rb.linearVelocity = currentVelocity;
+            if (rb.linearVelocity.sqrMagnitude > 0f)
+            {
+                rb.linearVelocity = rb.linearVelocity.normalized * currentVelocity.magnitude;
+            }
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            ContactPoint contact = collision.GetContact(0);
+
+            Debug.Log($"충돌 대상: {collision.gameObject.name}");
+            Debug.Log($"충돌 법선: {contact.normal}");
+            Debug.Log($"충돌 직후 속도: {rb.linearVelocity}");
         }
     }
 }
