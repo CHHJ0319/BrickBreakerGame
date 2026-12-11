@@ -68,7 +68,7 @@ public class ActorManager : MonoBehaviour
         yield return null;
     }
 
-    public void SetBrickAreaVisible(bool isVisible)
+    public void SetBrickAreaEnabled(bool isVisible)
     {
         brickArea.enabled =isVisible;
     }

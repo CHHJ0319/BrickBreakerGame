@@ -121,20 +121,28 @@ namespace Actor.Player
         {
             targetPointerController.SetVisible(isVisible);
             aimLineController.SetVisible(isVisible);
-
-            ActorManager.Instance.SetBrickAreaVisible(isVisible);
         }
 
         private void LaunchBall()
         {
-            if (ballLauncher == null)
+            if(ballLauncher == null)
             {
                 return;
             }
 
             targetPoint.y = 0.3f;
 
-            ballLauncher.LaunchBall(targetPoint, launchPoint);
+            ActorManager.Instance.SetBrickAreaEnabled(true);
+            if (ActorManager.Instance.IsAimPositionInsideBrickArea(targetPoint))
+            {
+                ActorManager.Instance.SetBrickAreaEnabled(false);
+                ballLauncher.LaunchBall(targetPoint, launchPoint);
+
+            }
+            else
+            {
+                ActorManager.Instance.SetBrickAreaEnabled(false);
+            }
         }
 
         public void ResetBall()

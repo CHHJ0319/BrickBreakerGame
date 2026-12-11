@@ -23,32 +23,40 @@ public class TurnManager : MonoBehaviour
 
     public void StartTurn()
     {
-        StartCoroutine(StandbyPhaseRoutine());
+        StartCoroutine(TurnRoutine());
     }
 
-    public IEnumerator StandbyPhaseRoutine()
+    private IEnumerator TurnRoutine()
+    {
+        yield return StandbyPhaseRoutine();
+        yield return MainPhaseRoutine();
+        yield return BattlePhaseRoutine();
+        //yield return ResultPhaseRoutine();
+
+        //EndTurn();
+    }
+
+    private IEnumerator StandbyPhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Standby);
         yield return ActorManager.Instance.UpdateBrickRows();
-        StartCoroutine(MainPhaseRoutine());
     }
 
-    public IEnumerator MainPhaseRoutine()
+    private IEnumerator MainPhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Main);
         yield return null;
     }
 
-    public IEnumerator BattlePhaseRoutine()
+    private IEnumerator BattlePhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Battle);
         yield return null;
     }
 
-    public IEnumerator ResultPhaseRoutine()
+    private IEnumerator ResultPhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Result);
-        EndTurn();
         yield return null;
     }
 
