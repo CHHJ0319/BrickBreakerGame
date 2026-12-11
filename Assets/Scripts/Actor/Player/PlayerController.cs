@@ -137,7 +137,7 @@ namespace Actor.Player
             {
                 ActorManager.Instance.SetBrickAreaEnabled(false);
                 ballLauncher.LaunchBall(targetPoint, launchPoint);
-
+                TurnManager.Instance.OnBallLaunched();
             }
             else
             {
