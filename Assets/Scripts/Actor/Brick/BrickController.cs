@@ -5,7 +5,7 @@ namespace Actor.Brick
     public class BrickController : MonoBehaviour
     {
         [SerializeField] private Mesh[] colorMeshes;
-        [SerializeField] private int life;
+        [SerializeField] private int currentLife;
 
         private MeshRenderer meshRenderer;
         private MeshFilter meshFilter;
@@ -16,8 +16,6 @@ namespace Actor.Brick
             meshRenderer = GetComponent<MeshRenderer>();
             meshFilter = GetComponent<MeshFilter>();
             boxCollider = GetComponent<BoxCollider>();
-
-            Initialize();
         }
 
         private void OnCollisionEnter(Collision collision)
@@ -30,22 +28,30 @@ namespace Actor.Brick
             }
         }
 
-        public void Initialize()
+        public void Initialize(int life = 0)
         {
-            life = 1;
+            currentLife = life;
+    
+            if (currentLife > 0)
+            {
+                meshRenderer.enabled = true;
+                boxCollider.enabled = true;
 
-            UpdateMesh();
-
-            meshRenderer.enabled = true;
-            boxCollider.enabled = true;
+                UpdateMesh();
+            }
+            else
+            {
+                meshRenderer.enabled = false;
+                boxCollider.enabled = false;
+            }
         }
 
         private void TakeDamage(int damage)
         {
-            life -= damage;
+            currentLife -= damage;
             UpdateMesh();
 
-            if (life <= 0)
+            if (currentLife <= 0)
             {
                 Break();
             }
@@ -59,7 +65,7 @@ namespace Actor.Brick
 
         private void UpdateMesh()
         {
-            int index = life - 1;
+            int index = currentLife - 1;
 
             if (index >= 0 && index < colorMeshes.Length)
             {

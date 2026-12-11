@@ -5,10 +5,11 @@ public class ActorManager : MonoBehaviour
     public static ActorManager Instance { get; private set; }
 
     [SerializeField] private Transform brickRows;
+    [SerializeField] private int maxLife = 3;
 
-    #region Brick
+    #region Brick Variables
     private const float rowSpacing = 0.65f;
-    private const float bottomPosition = -2.6f;
+    private const float bottomPosition = -1.95f;
     private const float topPosition = 2.6f;
     #endregion
 
@@ -23,9 +24,15 @@ public class ActorManager : MonoBehaviour
         Instance = this;
     }
 
-    private void Start()
+
+    #region Brick Functions
+    private void InitializeBrickRow(Transform row)
     {
-        UpdateBrickRowVisibility();
+        foreach (Transform brick in row)
+        {
+            int life = Random.Range(0, maxLife + 1);
+            brick.GetComponent<Actor.Brick.BrickController>().Initialize(life);
+        }
     }
 
     public void MoveBrickRows()
@@ -34,30 +41,28 @@ public class ActorManager : MonoBehaviour
         {
             if (Mathf.Approximately(row.position.z, bottomPosition))
             {
+                row.gameObject.SetActive(false);
                 row.position = new Vector3(
                     row.position.x,
                     row.position.y,
                     topPosition
                 );
             }
+            else if (Mathf.Approximately(row.position.z, topPosition))
+            {
+                row.gameObject.SetActive(true);
+                InitializeBrickRow(row);
+                row.position += Vector3.back * rowSpacing;
+            }
             else
             {
                 row.position += Vector3.back * rowSpacing;
+                //if (Mathf.Approximately(row.position.z, bottomPosition))
+                //{
+                //    row.gameObject.SetActive(false);
+                //}
             }
-
-            UpdateBrickRowVisibility();
         }
     }
-
-    private void UpdateBrickRowVisibility()
-    {
-        foreach (Transform row in brickRows)
-        {
-            bool isVisible =
-            !Mathf.Approximately(row.position.z, bottomPosition) &&
-            !Mathf.Approximately(row.position.z, topPosition);
-
-            row.gameObject.SetActive(isVisible);
-        }
-    }
+    #endregion
 }
