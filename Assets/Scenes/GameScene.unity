@@ -1136,6 +1136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BlueBrick
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 6211c72642b25474dbf979a2edda841e, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

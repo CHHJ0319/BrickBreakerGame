@@ -12,20 +12,12 @@ namespace Actor.Ball
         private bool isLaunched;
         private bool canStopByBallStopper;
 
-        private int ballStopperLayer;
-        private int wallLayer;
-        private int brickLayer;
-
         private Vector3 currentVelocity;
         private float lastVerticalSign = 1f;
 
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
-         
-            ballStopperLayer = LayerMask.NameToLayer("BallStopper");
-            wallLayer = LayerMask.NameToLayer("Wall");
-            brickLayer = LayerMask.NameToLayer("Brick");
         }
 
         private void FixedUpdate()
@@ -41,11 +33,11 @@ namespace Actor.Ball
         {
             int layer = collision.gameObject.layer;
 
-            if (layer == wallLayer || layer == brickLayer)
+            if (layer == Utils.GameLayers.Wall || layer == Utils.GameLayers.Brick)
             {
                 canStopByBallStopper = true;
             }
-            else if (layer == ballStopperLayer && canStopByBallStopper)
+            else if (layer == Utils.GameLayers.BallStopper && canStopByBallStopper)
             {
                 Stop();
             }
