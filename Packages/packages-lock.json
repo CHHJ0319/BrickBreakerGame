@@ -7,7 +7,7 @@
       "dependencies": {
         "com.unity.test-framework": "1.6.0"
       },
-      "hash": "75db762173536a4981d32c87eba2ccc58eeb3fed"
+      "hash": "919c7d487663d300165d23fdfec9b4dff1aaea40"
     },
     "com.unity.2d.sprite": {
       "version": "1.0.0",

@@ -26,6 +26,8 @@ namespace Actor.Player
             inputHandler.Clicked += UpdateMovement;
             inputHandler.Clicked += UpdateRotaion;
             inputHandler.DragStarted += ResetBall;
+            inputHandler.DragStarted += () => SetAimVisible(true);
+            inputHandler.DragEnded += () => SetAimVisible(false);
             inputHandler.DragEnded += LaunchBall;
 
             //inputHandler.InteractPerformed += ActorManager.Instance.MoveBrickRows;
@@ -38,8 +40,9 @@ namespace Actor.Player
             inputHandler.Clicked -= UpdateMovement;
             inputHandler.Clicked -= UpdateRotaion;
             inputHandler.DragStarted -= ResetBall;
+            inputHandler.DragStarted -= () => SetAimVisible(true);
+            inputHandler.DragEnded -= () => SetAimVisible(false);
             inputHandler.DragEnded -= LaunchBall;
-
         }
 
         protected override void Update()
@@ -49,14 +52,14 @@ namespace Actor.Player
             if (inputHandler.IsDragging)
             {
                 isAiming = true;
-                SetAimVisible(true);
+                //SetAimVisible(true);
                 UpdateAiming();
                 UpdateRotaion();
             }
             else
             {
                 isAiming = false;
-                SetAimVisible(false);
+                //SetAimVisible(false);
             }
         }
 
@@ -118,6 +121,8 @@ namespace Actor.Player
         {
             targetPointerController.SetVisible(isVisible);
             aimLineController.SetVisible(isVisible);
+
+            ActorManager.Instance.SetBrickAreaVisible(isVisible);
         }
 
         private void LaunchBall()

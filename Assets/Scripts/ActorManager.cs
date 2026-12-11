@@ -5,10 +5,11 @@ public class ActorManager : MonoBehaviour
 {
     public static ActorManager Instance { get; private set; }
 
-    [SerializeField] private Transform brickRows;
-    [SerializeField] private int maxLife = 3;
-
     #region Brick Variables
+    [SerializeField] private Transform brickRows;
+    [SerializeField] private int maxBrickLife = 3;
+    [SerializeField] private BoxCollider brickArea;
+
     private const float rowSpacing = 0.65f;
     private const float bottomPosition = -1.95f;
     private const float topPosition = 2.6f;
@@ -30,7 +31,7 @@ public class ActorManager : MonoBehaviour
     {
         foreach (Transform brick in row)
         {
-            int life = Random.Range(0, maxLife + 1);
+            int life = Random.Range(0, maxBrickLife + 1);
             brick.GetComponent<Actor.Brick.BrickController>().Initialize(life);
         }
     }
@@ -65,6 +66,16 @@ public class ActorManager : MonoBehaviour
         }
 
         yield return null;
+    }
+
+    public void SetBrickAreaVisible(bool isVisible)
+    {
+        brickArea.enabled =isVisible;
+    }
+
+    public bool IsAimPositionInsideBrickArea(Vector3 aimPosition)
+    {
+        return brickArea.bounds.Contains(aimPosition);
     }
     #endregion
 }
