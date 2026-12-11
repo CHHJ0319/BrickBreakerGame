@@ -23,6 +23,11 @@ public class ActorManager : MonoBehaviour
         Instance = this;
     }
 
+    private void Start()
+    {
+        UpdateBrickRowVisibility();
+    }
+
     public void MoveBrickRows()
     {
         foreach (Transform row in brickRows)
@@ -39,6 +44,20 @@ public class ActorManager : MonoBehaviour
             {
                 row.position += Vector3.back * rowSpacing;
             }
+
+            UpdateBrickRowVisibility();
+        }
+    }
+
+    private void UpdateBrickRowVisibility()
+    {
+        foreach (Transform row in brickRows)
+        {
+            bool isVisible =
+            !Mathf.Approximately(row.position.z, bottomPosition) &&
+            !Mathf.Approximately(row.position.z, topPosition);
+
+            row.gameObject.SetActive(isVisible);
         }
     }
 }
