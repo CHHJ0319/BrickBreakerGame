@@ -6,7 +6,6 @@ namespace Actor.Player
     {
         public TargetPointerController targetPointerController;
         public AimLineController aimLineController;
-        public Actor.Ball.BallLauncher ballLauncher;
 
         private bool isAiming = false;
         private Vector3 targetPoint;
@@ -125,19 +124,13 @@ namespace Actor.Player
 
         private void LaunchBall()
         {
-            if(ballLauncher == null)
-            {
-                return;
-            }
-
             targetPoint.y = 0.3f;
 
             ActorManager.Instance.SetBrickAreaEnabled(true);
             if (ActorManager.Instance.IsAimPositionInsideBrickArea(targetPoint))
             {
                 ActorManager.Instance.SetBrickAreaEnabled(false);
-                ballLauncher.LaunchBall(targetPoint, launchPoint);
-                TurnManager.Instance.OnBallLaunched();
+                ActorManager.Instance.LaunchBall(targetPoint, launchPoint);
             }
             else
             {
@@ -150,7 +143,7 @@ namespace Actor.Player
             launchPoint = actorController.GetPosition();
             launchPoint.y = 0.3f;
 
-            ballLauncher.ResetBall(launchPoint);
+            ActorManager.Instance.ResetBall(launchPoint);
         }
     }
 }

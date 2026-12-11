@@ -10,8 +10,6 @@ public class TurnManager : MonoBehaviour
 
     public event Action<Turn.GamePhase> PhaseChanged;
 
-    private bool isBallLaunched;
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -26,11 +24,6 @@ public class TurnManager : MonoBehaviour
     public void StartTurn()
     {
         StartCoroutine(TurnRoutine());
-    }
-
-    public void OnBallLaunched()
-    {
-        isBallLaunched = true;
     }
 
     private IEnumerator TurnRoutine()
@@ -52,15 +45,13 @@ public class TurnManager : MonoBehaviour
     private IEnumerator MainPhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Main);
-
-        isBallLaunched = false;
-        yield return new WaitUntil(() => isBallLaunched);
+        yield return new WaitUntil(() => ActorManager.Instance.IsBallLaunched);
     }
 
     private IEnumerator BattlePhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Battle);
-        yield return null;
+        yield return new WaitUntil(() => ActorManager.Instance.IsBallLaunched);
     }
 
     private IEnumerator ResultPhaseRoutine()

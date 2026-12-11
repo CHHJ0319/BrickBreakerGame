@@ -1693,6 +1693,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29555775a6fd7fe44940a0dfb46a51d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActorManager
+  playerController: {fileID: 1686560331}
+  balls:
+  - {fileID: 259219943}
+  ballLaunchSpeed: 10
   brickRows: {fileID: 453406058}
   maxBrickLife: 3
   brickArea: {fileID: 1097477276}
@@ -3799,7 +3803,6 @@ MonoBehaviour:
   actorController: {fileID: 16906191}
   targetPointerController: {fileID: 1758164647}
   aimLineController: {fileID: 1446656647}
-  ballLauncher: {fileID: 65599472}
 --- !u!1001 &1698693866
 PrefabInstance:
   m_ObjectHideFlags: 0

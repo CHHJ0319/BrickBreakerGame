@@ -1,9 +1,18 @@
+using Actor.Ball;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ActorManager : MonoBehaviour
 {
     public static ActorManager Instance { get; private set; }
+
+    [SerializeField] private Actor.Player.PlayerController playerController;
+
+    [SerializeField] private List<BallController> balls = new List<BallController>();
+    [SerializeField] private float ballLaunchSpeed = 10.0f;
+    private bool isBallLaunched;
+    public bool IsBallLaunched => isBallLaunched;
 
     #region Brick Variables
     [SerializeField] private Transform brickRows;
@@ -25,6 +34,41 @@ public class ActorManager : MonoBehaviour
 
         Instance = this;
     }
+
+    private void Initialize()
+    {
+        isBallLaunched = false;
+    }
+
+    #region Ball
+    public void LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
+    {
+        foreach (BallController ball in balls)
+        {
+            ball.Lauch(targetPoint, launchPoint, ballLaunchSpeed);
+        }
+        isBallLaunched = true;
+    }
+
+    public void ResetBall(Vector3 position)
+    {
+        foreach (BallController ball in balls)
+        {
+            ball.Move(position);
+        }
+    }
+
+    //public bool AreAllBallsStopped()
+    //{
+    //    foreach (BallController ball in balls)
+    //    {
+    //        if (ball.IsLaunched)
+    //            return false;
+    //    }
+
+    //    return true;
+    //}
+    #endregion
 
     #region Brick Functions
     private void InitializeBrickRow(Transform row)
