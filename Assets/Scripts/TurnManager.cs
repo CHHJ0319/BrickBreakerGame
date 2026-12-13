@@ -10,6 +10,8 @@ public class TurnManager : MonoBehaviour
 
     public event Action<Turn.GamePhase> PhaseChanged;
 
+    private int currentTurn;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -19,11 +21,18 @@ public class TurnManager : MonoBehaviour
         }
 
         Instance = this;
+        currentTurn = 0;
     }
 
     public void StartTurn()
     {
+        IncrementTurn();
         StartCoroutine(TurnRoutine());
+    }
+
+    public void EndTurn()
+    {
+        StartTurn();
     }
 
     private IEnumerator TurnRoutine()
@@ -60,15 +69,15 @@ public class TurnManager : MonoBehaviour
         yield return null;
     }
 
-    public void EndTurn()
-    {
-        StartTurn();
-    }
-
     private void ChangePhase(Turn.GamePhase phase)
     {
         CurrentPhase = phase;
         Debug.Log(CurrentPhase);
         PhaseChanged?.Invoke(CurrentPhase);
+    }
+
+    private void IncrementTurn()
+    {
+        currentTurn++;
     }
 }
