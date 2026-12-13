@@ -24,7 +24,7 @@ namespace Actor.Player
 
             inputHandler.Clicked += UpdateMovement;
             inputHandler.Clicked += UpdateRotaion;
-            inputHandler.DragStarted += ResetBall;
+            inputHandler.DragStarted += PrepareBall;
             inputHandler.DragStarted += () => SetAimVisible(true);
             inputHandler.DragEnded += () => SetAimVisible(false);
             inputHandler.DragEnded += LaunchBall;
@@ -38,7 +38,7 @@ namespace Actor.Player
 
             inputHandler.Clicked -= UpdateMovement;
             inputHandler.Clicked -= UpdateRotaion;
-            inputHandler.DragStarted -= ResetBall;
+            inputHandler.DragStarted -= PrepareBall;
             inputHandler.DragStarted -= () => SetAimVisible(true);
             inputHandler.DragEnded -= () => SetAimVisible(false);
             inputHandler.DragEnded -= LaunchBall;
@@ -138,12 +138,12 @@ namespace Actor.Player
             }
         }
 
-        public void ResetBall()
+        public void PrepareBall()
         {
             launchPoint = actorController.GetPosition();
             launchPoint.y = 0.3f;
 
-            ActorManager.Instance.ResetBall(launchPoint);
+            ActorManager.Instance.MoveAllBalls(launchPoint);
         }
     }
 }

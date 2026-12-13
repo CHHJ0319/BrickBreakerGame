@@ -66,6 +66,7 @@ public class TurnManager : MonoBehaviour
     private IEnumerator ResultPhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Result);
+        ActorManager.Instance.ReserveAllBalls();
         yield return null;
     }
 

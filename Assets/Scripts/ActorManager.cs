@@ -9,10 +9,13 @@ public class ActorManager : MonoBehaviour
 
     [SerializeField] private Actor.Player.PlayerController playerController;
 
+    #region Ball Variables
     [SerializeField] private List<BallController> balls = new List<BallController>();
     [SerializeField] private float ballLaunchSpeed = 10.0f;
     private bool isBallLaunched;
     public bool IsBallLaunched => isBallLaunched;
+    private Vector3 ballReservePosition = new Vector3(0f,0.3f,-10f);
+    #endregion
 
     #region Brick Variables
     [SerializeField] private Transform brickRows;
@@ -35,7 +38,7 @@ public class ActorManager : MonoBehaviour
         Instance = this;
     }
 
-    #region Ball
+    #region Ball Functions
     public void LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
     {
         foreach (BallController ball in balls)
@@ -45,7 +48,7 @@ public class ActorManager : MonoBehaviour
         isBallLaunched = true;
     }
 
-    public void ResetBall(Vector3 position)
+    public void MoveAllBalls(Vector3 position)
     {
         foreach (BallController ball in balls)
         {
@@ -63,6 +66,11 @@ public class ActorManager : MonoBehaviour
 
         isBallLaunched = false;
         return true;
+    }
+
+    public void ReserveAllBalls()
+    {
+        MoveAllBalls(ballReservePosition);
     }
     #endregion
 
