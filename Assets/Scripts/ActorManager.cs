@@ -35,11 +35,6 @@ public class ActorManager : MonoBehaviour
         Instance = this;
     }
 
-    private void Initialize()
-    {
-        isBallLaunched = false;
-    }
-
     #region Ball
     public void LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
     {

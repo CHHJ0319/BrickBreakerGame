@@ -6,6 +6,7 @@ namespace UI
     public class UIController : MonoBehaviour
     {
         public TextMeshProUGUI turnText;
+        public TextMeshProUGUI scoreText;
 
         private void Start()
         {
@@ -15,6 +16,11 @@ namespace UI
         public void UpdateTurnText(int turn)
         {
             turnText.text = $"Turn - {turn}";
+        }
+
+        public void UpdateBreakScoreText(int score)
+        {
+            scoreText.text = $"Score: {score}";
         }
     }
 }

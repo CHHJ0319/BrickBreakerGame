@@ -26,4 +26,9 @@ public class UIManager : MonoBehaviour
     {
         uiController.UpdateTurnText(turn);
     }
+
+    public void UpdateBreakScoreText(int score)
+    {
+        uiController.UpdateBreakScoreText(score);
+    }
 }

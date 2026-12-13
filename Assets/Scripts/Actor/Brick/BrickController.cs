@@ -61,6 +61,8 @@ namespace Actor.Brick
         {
             meshRenderer.enabled = false;
             boxCollider.enabled = false;
+
+            DataManager.Instance.AddBreakScore();
         }
 
         private void UpdateMesh()
