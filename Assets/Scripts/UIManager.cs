@@ -2,15 +2,28 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static UIManager Instance { get; private set; }
+
+    private UI.UIController uiController;
+
+    private void Awake()
     {
-        
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetUIController(UI.UIController controller)
     {
-        
+        uiController = controller;
+    }
+
+    public void UpdateTurnText(int turn)
+    {
+        uiController.UpdateTurnText(turn);
     }
 }

@@ -79,5 +79,6 @@ public class TurnManager : MonoBehaviour
     private void IncrementTurn()
     {
         currentTurn++;
+        UIManager.Instance.UpdateTurnText(currentTurn);
     }
 }
