@@ -1,8 +1,8 @@
 using UnityEngine;
 
-namespace Actor.Ball
+namespace Actor
 {
-    public class BallController : MonoBehaviour
+    public class Ball : MonoBehaviour
     {
         [SerializeField, Range(0.05f, 0.5f)]
         private float minVerticalRatio = 0.2f;

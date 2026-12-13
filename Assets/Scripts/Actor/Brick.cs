@@ -1,8 +1,8 @@
 using UnityEngine;
 
-namespace Actor.Brick
+namespace Actor
 {
-    public class BrickController : MonoBehaviour
+    public class Brick : MonoBehaviour
     {
         [SerializeField] private Mesh[] colorMeshes;
         [SerializeField] private int currentLife;

@@ -1,4 +1,3 @@
-using Actor.Ball;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,7 +9,7 @@ public class ActorManager : MonoBehaviour
     [SerializeField] private Actor.Player.PlayerController playerController;
 
     #region Ball Variables
-    [SerializeField] private List<BallController> balls = new List<BallController>();
+    [SerializeField] private List<Actor.Ball> balls = new List<Actor.Ball>();
     [SerializeField] private float ballLaunchSpeed = 10.0f;
     private bool isBallLaunched;
     public bool IsBallLaunched => isBallLaunched;
@@ -46,7 +45,7 @@ public class ActorManager : MonoBehaviour
     #region Ball Functions
     public void LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
     {
-        foreach (BallController ball in balls)
+        foreach (Actor.Ball ball in balls)
         {
             ball.Lauch(targetPoint, launchPoint, ballLaunchSpeed);
         }
@@ -55,7 +54,7 @@ public class ActorManager : MonoBehaviour
 
     public void MoveAllBalls(Vector3 position)
     {
-        foreach (BallController ball in balls)
+        foreach (Actor.Ball ball in balls)
         {
             ball.Move(position);
         }
@@ -63,7 +62,7 @@ public class ActorManager : MonoBehaviour
 
     public bool AreAllBallsStopped()
     {
-        foreach (BallController ball in balls)
+        foreach (Actor.Ball ball in balls)
         {
             if (ball.IsLaunched)
                 return false;
@@ -85,7 +84,7 @@ public class ActorManager : MonoBehaviour
         foreach (Transform brick in row)
         {
             int life = Random.Range(0, maxBrickLife + 1);
-            brick.GetComponent<Actor.Brick.BrickController>().Initialize(life);
+            brick.GetComponent<Actor.Brick>().Initialize(life);
         }
     }
 

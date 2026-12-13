@@ -4,8 +4,8 @@ namespace Actor.Player
 {
     public class PlayerController : JGK.Actor.Player.PlayerController
     {
-        public TargetPointerController targetPointerController;
-        public AimLineController aimLineController;
+        public TargetPointer targetPointer;
+        public AimLine aimLine;
 
         private bool isAiming = false;
         private Vector3 targetPoint;
@@ -103,7 +103,7 @@ namespace Actor.Player
 
         private void UpdateAiming()
         {
-            if (targetPointerController == null || aimLineController == null)
+            if (targetPointer == null || aimLine == null)
             {
                 return;
             }
@@ -117,14 +117,14 @@ namespace Actor.Player
             targetPoint = worldPoint;
             targetPoint.y = 0.5f;
 
-            targetPointerController.UpdateTargetPoint(targetPoint);
-            aimLineController.UpdateAimLine(actorController.GetPosition(), targetPoint);
+            targetPointer.UpdateTargetPoint(targetPoint);
+            aimLine.UpdateAimLine(actorController.GetPosition(), targetPoint);
         }
 
         private void SetAimVisible(bool isVisible)
         {
-            targetPointerController.SetVisible(isVisible);
-            aimLineController.SetVisible(isVisible);
+            targetPointer.SetVisible(isVisible);
+            aimLine.SetVisible(isVisible);
         }
 
         private void LaunchBall()

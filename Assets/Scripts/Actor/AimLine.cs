@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Actor
 {
-    public class AimLineController : MonoBehaviour
+    public class AimLine : MonoBehaviour
     {
         private LineRenderer lineRenderer;
 

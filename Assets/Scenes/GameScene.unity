@@ -198,9 +198,6 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7279669149039914364, guid: e7e932d83dc3945449cbc87cf7cbb1be, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 65599471}
     - targetCorrespondingSourceObject: {fileID: 239100130249629778, guid: e7e932d83dc3945449cbc87cf7cbb1be, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1848066477}
@@ -368,50 +365,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6918423745367872034, guid: 21b9abd24ce8c4f40bcbc691da3d8589, type: 3}
   m_PrefabInstance: {fileID: 55783868}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &65599470
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 65599471}
-  - component: {fileID: 65599472}
-  m_Layer: 0
-  m_Name: BallLauncher
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &65599471
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 65599470}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1380940375}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &65599472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 65599470}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7ca08bc55f305ca4ca70e486551758d3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Actor.BallLauncher
 --- !u!1001 &134583143
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1983,6 +1936,7 @@ RectTransform:
   - {fileID: 378063411}
   - {fileID: 1707441806}
   - {fileID: 1703366796}
+  - {fileID: 1299955057}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3461,6 +3415,41 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6918423745367872034, guid: 21b9abd24ce8c4f40bcbc691da3d8589, type: 3}
   m_PrefabInstance: {fileID: 1297666931}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1299955056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1299955057}
+  m_Layer: 5
+  m_Name: ItemSelectionPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1299955057
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1299955056}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 723760311}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1348033384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3556,7 +3545,7 @@ GameObject:
   - component: {fileID: 1446656647}
   - component: {fileID: 1446656646}
   m_Layer: 0
-  m_Name: AimLineController
+  m_Name: AimLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4231,8 +4220,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actor.Player.TopDownViewPlayerController
   actorController: {fileID: 16906191}
-  targetPointerController: {fileID: 1758164647}
-  aimLineController: {fileID: 1446656647}
+  targetPointer: {fileID: 1758164647}
+  aimLine: {fileID: 1446656647}
 --- !u!1001 &1698693866
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4759,7 +4748,7 @@ GameObject:
   - component: {fileID: 1758164647}
   - component: {fileID: 1758164645}
   m_Layer: 0
-  m_Name: TargetPointerController
+  m_Name: TargetPointer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
