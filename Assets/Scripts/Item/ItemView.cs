@@ -20,6 +20,7 @@ namespace Item
 
             itemName.text = itemData.itemName;
 
+            GetComponent<Button>().onClick.RemoveListener(Select);
             GetComponent<Button>().onClick.AddListener(Select);
         }
 

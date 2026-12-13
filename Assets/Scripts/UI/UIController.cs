@@ -20,7 +20,7 @@ namespace UI
 
         public void UpdateTurnText(int turn)
         {
-            turnText.text = $"Turn - {turn}";
+            turnText.text = $"Turn {turn}";
         }
 
         public void UpdateBreakScoreText(int score)
@@ -49,6 +49,11 @@ namespace UI
 
         private void OnItemSelected()
         {
+            for (int i = 0; i < 3; i++)
+            {
+                itemViews[i].OnSelected -= OnItemSelected;
+            }
+
             DataManager.Instance.OnRewardSelected();
         }
     }

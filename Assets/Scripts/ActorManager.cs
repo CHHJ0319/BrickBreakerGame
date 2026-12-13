@@ -1,4 +1,3 @@
-using Actor;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -46,11 +45,20 @@ public class ActorManager : MonoBehaviour
     }
 
     #region Ball Functions
-    public void CreateBalls(BallType ballType, int count)
+    public void CreateBalls(Actor.BallType ballType, int count)
     {
+        Debug.Log(124);
         for (int i = 0; i < count; i++)
         {
-            CreateNormalBall();
+            switch(ballType){
+                case Actor.BallType.Normal:
+                    CreateNormalBall();
+                    break;
+                case Actor.BallType.Double:
+                    CreateDoubleBall();
+                    break;
+            }
+            
         }
 
         ReserveAllBalls();
@@ -61,6 +69,16 @@ public class ActorManager : MonoBehaviour
         GameObject ballObject = Instantiate(ballPrefab);
         Actor.Ball ball = ballObject.GetComponent<Actor.Ball>();
         ball.Initialize("Normal Ball", 1);
+
+
+        balls.Add(ball);
+    }
+
+    public void CreateDoubleBall()
+    {
+        GameObject ballObject = Instantiate(ballPrefab);
+        Actor.Ball ball = ballObject.GetComponent<Actor.Ball>();
+        ball.Initialize("Double Ball", 2);
 
 
         balls.Add(ball);

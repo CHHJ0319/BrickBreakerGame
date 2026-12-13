@@ -52,7 +52,7 @@ public class DataManager : MonoBehaviour
             $"Gain {count} balls that deal double damage.",
             () =>
             {
-
+                ActorManager.Instance.CreateBalls(Actor.BallType.Double, count);
             }
         );
     }
