@@ -13,6 +13,7 @@ public class ActorManager : MonoBehaviour
     #region Ball Variables
     [SerializeField] private List<Actor.Ball> balls = new List<Actor.Ball>();
     [SerializeField] private float ballLaunchSpeed = 10.0f;
+    [SerializeField] private float launchInterval = 0.1f;
     private bool isBallLaunched;
     public bool IsBallLaunched => isBallLaunched;
     private Vector3 ballReservePosition = new Vector3(0f,0.3f,-10f);
@@ -65,12 +66,15 @@ public class ActorManager : MonoBehaviour
         balls.Add(ball);
     }
 
-    public void LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
+    public IEnumerator LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
     {
         foreach (Actor.Ball ball in balls)
         {
             ball.Lauch(targetPoint, launchPoint, ballLaunchSpeed);
+
+            yield return new WaitForSeconds(launchInterval);
         }
+
         isBallLaunched = true;
     }
 

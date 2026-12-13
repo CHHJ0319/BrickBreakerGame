@@ -135,7 +135,7 @@ namespace Actor.Player
             if (ActorManager.Instance.IsAimPositionInsideBrickArea(targetPoint))
             {
                 ActorManager.Instance.SetBrickAreaEnabled(false);
-                ActorManager.Instance.LaunchBall(targetPoint, launchPoint);
+                StartCoroutine(ActorManager.Instance.LaunchBall(targetPoint, launchPoint));
             }
             else
             {
