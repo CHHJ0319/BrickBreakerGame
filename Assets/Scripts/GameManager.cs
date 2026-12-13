@@ -17,6 +17,10 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        DataManager.Instance.Initialize();
+        TurnManager.Instance.Initialize();
+
+        ActorManager.Instance.CreateBalls(Actor.BallType.Normal, 5);
         TurnManager.Instance.StartTurn();
     }
 }

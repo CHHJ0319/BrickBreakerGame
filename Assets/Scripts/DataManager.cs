@@ -18,11 +18,9 @@ public class DataManager : MonoBehaviour
         }
 
         Instance = this;
-
-        Initialize();
     }
 
-    private void Initialize()
+    public void Initialize()
     {
         breakScore = 0;
     }

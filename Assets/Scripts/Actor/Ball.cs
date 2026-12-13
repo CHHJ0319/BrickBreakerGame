@@ -15,6 +15,8 @@ namespace Actor
         private Vector3 currentVelocity;
         private float lastVerticalSign = 1f;
 
+        public int Damage { get; private set; }
+
         private void Awake()
         {
             rb = GetComponent<Rigidbody>();
@@ -41,6 +43,12 @@ namespace Actor
             {
                 Stop();
             }
+        }
+
+        public void Initialize(string name, int damage)
+        {
+            gameObject.name = name;
+            Damage = damage;
         }
 
         public void Lauch(Vector3 targetPoint, Vector3 launchPoint, float speed)

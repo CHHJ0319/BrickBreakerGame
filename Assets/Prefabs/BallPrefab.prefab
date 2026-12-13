@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cb9c9319c2e1864f97ec9c9da3f1950, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Actor.BallController
+  minVerticalRatio: 0.2
 --- !u!33 &6867414831527556866
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -112,7 +113,7 @@ SphereCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4692191100438552667}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: d50453252c6312346b58ff890dc49e44, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

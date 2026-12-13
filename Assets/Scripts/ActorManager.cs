@@ -1,3 +1,4 @@
+using Actor;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,7 @@ public class ActorManager : MonoBehaviour
     public static ActorManager Instance { get; private set; }
 
     [SerializeField] private Actor.Player.PlayerController playerController;
+    [SerializeField] private GameObject ballPrefab;
 
     #region Ball Variables
     [SerializeField] private List<Actor.Ball> balls = new List<Actor.Ball>();
@@ -43,6 +45,26 @@ public class ActorManager : MonoBehaviour
     }
 
     #region Ball Functions
+    public void CreateBalls(BallType ballType, int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            CreateNormalBall();
+        }
+
+        ReserveAllBalls();
+    }
+
+    public void CreateNormalBall()
+    {
+        GameObject ballObject = Instantiate(ballPrefab);
+        Actor.Ball ball = ballObject.GetComponent<Actor.Ball>();
+        ball.Initialize("Normal Ball", 1);
+
+
+        balls.Add(ball);
+    }
+
     public void LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
     {
         foreach (Actor.Ball ball in balls)

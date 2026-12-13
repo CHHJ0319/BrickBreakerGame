@@ -21,6 +21,10 @@ public class TurnManager : MonoBehaviour
         }
 
         Instance = this;
+    }
+
+    public void Initialize()
+    {
         currentTurn = 0;
     }
 
