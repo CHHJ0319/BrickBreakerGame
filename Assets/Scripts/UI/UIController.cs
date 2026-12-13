@@ -1,3 +1,4 @@
+using Item;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,8 @@ namespace UI
         public TextMeshProUGUI turnText;
         public TextMeshProUGUI scoreText;
         public Image dimOverlay;
+        public Transform itemSelectionPanel;
+        [SerializeField] private ItemView[] itemViews;
 
         private void Start()
         {
@@ -28,6 +31,19 @@ namespace UI
         public void SetDimOverlay(bool isActive)
         {
             dimOverlay.gameObject.SetActive(isActive);
+        }
+
+        public void SetItemSelectionPanel(bool isActive)
+        {
+            itemSelectionPanel.gameObject.SetActive(isActive);
+        }
+
+        public void InitializeItems(ItemData[] items)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                itemViews[i].Initialize(items[i]);
+            }
         }
     }
 }

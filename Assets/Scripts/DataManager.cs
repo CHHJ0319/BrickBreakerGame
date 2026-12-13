@@ -1,3 +1,4 @@
+using Item;
 using UnityEngine;
 
 public class DataManager : MonoBehaviour
@@ -28,5 +29,29 @@ public class DataManager : MonoBehaviour
     {
         breakScore += score;
         UIManager.Instance.UpdateBreakScoreText(breakScore);
+    }
+
+    public void InitializeRewardItems()
+    {
+        ItemData[] items =
+        {
+            CreateDoubleDamageBallsItem(5),
+            CreateDoubleDamageBallsItem(2),
+            CreateDoubleDamageBallsItem(3)
+        };
+
+        UIManager.Instance.InitializeItems(items);
+    }
+
+    private ItemData CreateDoubleDamageBallsItem(int count)
+    {
+        return new ItemData(
+            $"Double\nDamage\n{count} Balls",
+            $"Gain {count} balls that deal double damage.",
+            () =>
+            {
+
+            }
+        );
     }
 }

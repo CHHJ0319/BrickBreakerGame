@@ -68,6 +68,7 @@ public class TurnManager : MonoBehaviour
     {
         ChangePhase(Turn.GamePhase.Result);
         ActorManager.Instance.ReserveAllBalls();
+        ActorManager.Instance.SetInputEnabled(false);
         yield return null;
     }
 
@@ -75,7 +76,8 @@ public class TurnManager : MonoBehaviour
     {
         ChangePhase(Turn.GamePhase.Reward);
         UIManager.Instance.SetDimOverlay(true);
-        ActorManager.Instance.SetInputEnabled(false);
+        UIManager.Instance.SetItemSelectionPanel(true);
+        DataManager.Instance.InitializeRewardItems();
         yield return null;
     }
 

@@ -1,3 +1,4 @@
+using Item;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 
@@ -36,5 +37,15 @@ public class UIManager : MonoBehaviour
     public void SetDimOverlay(bool isActive)
     {
         uiController.SetDimOverlay(isActive);
+    }
+
+    public void SetItemSelectionPanel(bool isActive)
+    {
+        uiController.SetItemSelectionPanel(isActive);
+    }
+
+    public void InitializeItems(ItemData[] items)
+    {
+        uiController.InitializeItems(items);
     }
 }

@@ -1,0 +1,28 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Item
+{
+    public class ItemView : MonoBehaviour
+    {
+        [SerializeField] private TextMeshProUGUI itemName;
+        [SerializeField] private TextMeshProUGUI description;
+
+        private ItemData itemData;
+
+        public void Initialize(ItemData data)
+        {
+            itemData = data;
+
+            itemName.text = itemData.itemName;
+
+            GetComponent<Button>().onClick.AddListener(Select);
+        }
+
+        public void Select()
+        {
+            itemData.Apply();
+        }
+    }
+}
