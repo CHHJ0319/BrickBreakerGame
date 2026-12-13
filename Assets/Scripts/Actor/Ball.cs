@@ -9,8 +9,7 @@ namespace Actor
 
         private Rigidbody rb;
 
-        private bool isLaunched;
-        public bool IsLaunched => isLaunched;
+        public bool IsLaunched { get; private set; }
         private bool canStopByBallStopper;
 
         private Vector3 currentVelocity;
@@ -23,7 +22,7 @@ namespace Actor
 
         private void FixedUpdate()
         {
-            if (isLaunched)
+            if (IsLaunched)
             {
                 MaintainSpeed();
                 MaintainMinimumAngle();
@@ -52,7 +51,7 @@ namespace Actor
             currentVelocity = direction.normalized * speed;
             rb.linearVelocity = currentVelocity;
 
-            isLaunched = true;
+            IsLaunched = true;
         }
 
         public void Move(Vector3 position)
@@ -70,7 +69,7 @@ namespace Actor
 
         private void Stop()
         {
-            isLaunched = false;
+            IsLaunched = false;
             canStopByBallStopper = false;
 
             rb.linearVelocity = Vector3.zero;

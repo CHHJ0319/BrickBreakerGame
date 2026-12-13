@@ -43,7 +43,7 @@ public class TurnManager : MonoBehaviour
         yield return ResultPhaseRoutine();
         yield return RewardPhaseRoutine();
 
-        //EndTurn();
+        EndTurn();
     }
 
     private IEnumerator StandbyPhaseRoutine()
@@ -75,10 +75,15 @@ public class TurnManager : MonoBehaviour
     private IEnumerator RewardPhaseRoutine()
     {
         ChangePhase(Turn.GamePhase.Reward);
+
         UIManager.Instance.SetDimOverlay(true);
         UIManager.Instance.SetItemSelectionPanel(true);
         DataManager.Instance.InitializeRewardItems();
-        yield return null;
+        yield return new WaitUntil(() => DataManager.Instance.IsRewardSelected);
+
+        ActorManager.Instance.SetInputEnabled(true);
+        UIManager.Instance.SetDimOverlay(false);
+        UIManager.Instance.SetItemSelectionPanel(false);
     }
 
     private void ChangePhase(Turn.GamePhase phase)

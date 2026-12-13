@@ -43,7 +43,13 @@ namespace UI
             for (int i = 0; i < 3; i++)
             {
                 itemViews[i].Initialize(items[i]);
+                itemViews[i].OnSelected += OnItemSelected;
             }
+        }
+
+        private void OnItemSelected()
+        {
+            DataManager.Instance.OnRewardSelected();
         }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +12,8 @@ namespace Item
 
         private ItemData itemData;
 
+        public event Action OnSelected;
+
         public void Initialize(ItemData data)
         {
             itemData = data;
@@ -23,6 +26,7 @@ namespace Item
         public void Select()
         {
             itemData.Apply();
+            OnSelected?.Invoke();
         }
     }
 }

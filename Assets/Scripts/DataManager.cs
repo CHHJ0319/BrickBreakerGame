@@ -5,6 +5,8 @@ public class DataManager : MonoBehaviour
 {
     public static DataManager Instance { get; private set; }
 
+    public bool IsRewardSelected { get; private set; }
+
     private int breakScore;
 
     private void Awake()
@@ -33,6 +35,8 @@ public class DataManager : MonoBehaviour
 
     public void InitializeRewardItems()
     {
+        IsRewardSelected = false;
+
         ItemData[] items =
         {
             CreateDoubleDamageBallsItem(5),
@@ -53,5 +57,10 @@ public class DataManager : MonoBehaviour
 
             }
         );
+    }
+
+    public void OnRewardSelected()
+    {
+        IsRewardSelected = true;
     }
 }
