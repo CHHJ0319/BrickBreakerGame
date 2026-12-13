@@ -96,6 +96,11 @@ namespace Actor.Player
             actorController.Rotate(direction);
         }
 
+        public void SetInputEnabled(bool isEnabled)
+        {
+            inputHandler.SetInputEnabled(isEnabled);
+        }
+
         private void UpdateAiming()
         {
             if (targetPointerController == null || aimLineController == null)

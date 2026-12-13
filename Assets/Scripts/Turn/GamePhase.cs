@@ -5,6 +5,7 @@ namespace Turn
         Standby,
         Main,
         Battle,
-        Result
+        Result,
+        Reward,
     }
 }

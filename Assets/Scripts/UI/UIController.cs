@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace UI
 {
@@ -7,6 +8,7 @@ namespace UI
     {
         public TextMeshProUGUI turnText;
         public TextMeshProUGUI scoreText;
+        public Image dimOverlay;
 
         private void Start()
         {
@@ -21,6 +23,11 @@ namespace UI
         public void UpdateBreakScoreText(int score)
         {
             scoreText.text = $"Score: {score}";
+        }
+
+        public void SetDimOverlay(bool isActive)
+        {
+            dimOverlay.gameObject.SetActive(isActive);
         }
     }
 }

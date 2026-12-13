@@ -38,6 +38,11 @@ public class ActorManager : MonoBehaviour
         Instance = this;
     }
 
+    public void SetInputEnabled(bool isEnabled)
+    {
+        playerController.SetInputEnabled(isEnabled);
+    }
+
     #region Ball Functions
     public void LaunchBall(Vector3 targetPoint, Vector3 launchPoint)
     {

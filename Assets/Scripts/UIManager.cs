@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class UIManager : MonoBehaviour
 {
@@ -30,5 +31,10 @@ public class UIManager : MonoBehaviour
     public void UpdateBreakScoreText(int score)
     {
         uiController.UpdateBreakScoreText(score);
+    }
+
+    public void SetDimOverlay(bool isActive)
+    {
+        uiController.SetDimOverlay(isActive);
     }
 }
