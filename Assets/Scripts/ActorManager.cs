@@ -47,7 +47,6 @@ public class ActorManager : MonoBehaviour
     #region Ball Functions
     public void CreateBalls(Actor.BallType ballType, int count)
     {
-        Debug.Log(124);
         for (int i = 0; i < count; i++)
         {
             switch(ballType){
