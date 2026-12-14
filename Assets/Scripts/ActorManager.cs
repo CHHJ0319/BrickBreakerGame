@@ -102,6 +102,13 @@ public class ActorManager : MonoBehaviour
             ball.Move(position);
         }
     }
+    public void ForceMoveAllBalls(Vector3 position)
+    {
+        foreach (Actor.Ball ball in balls)
+        {
+            ball.ForceMove(position);
+        }
+    }
 
     public bool AreAllBallsStopped()
     {

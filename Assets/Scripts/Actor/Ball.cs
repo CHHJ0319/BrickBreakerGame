@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace Actor
@@ -65,6 +66,14 @@ namespace Actor
         public void Move(Vector3 position)
         {
             transform.position = position;
+        }
+
+        public void ForceMove(Vector3 targetPosition)
+        {
+            canStopByBallStopper = true;
+
+            Vector3 direction = (targetPosition - transform.position).normalized;
+            rb.linearVelocity = direction * 10.0f;
         }
 
         private void MaintainSpeed()

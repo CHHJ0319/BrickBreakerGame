@@ -28,8 +28,7 @@ namespace Actor.Player
             inputHandler.DragStarted += () => SetAimVisible(true);
             inputHandler.DragEnded += () => SetAimVisible(false);
             inputHandler.DragEnded += LaunchBall;
-
-            //inputHandler.InteractPerformed += ActorManager.Instance.MoveBrickRows;
+            inputHandler.InteractPerformed += ForceStopBall;
         }
 
         protected override void OnDisable()
@@ -42,6 +41,7 @@ namespace Actor.Player
             inputHandler.DragStarted -= () => SetAimVisible(true);
             inputHandler.DragEnded -= () => SetAimVisible(false);
             inputHandler.DragEnded -= LaunchBall;
+            inputHandler.InteractPerformed -= ForceStopBall;
         }
 
         protected override void Update()
@@ -143,12 +143,18 @@ namespace Actor.Player
             }
         }
 
-        public void PrepareBall()
+        private void PrepareBall()
         {
             launchPoint = actorController.GetPosition();
             launchPoint.y = 0.3f;
 
             ActorManager.Instance.MoveAllBalls(launchPoint);
+        }
+
+        private void ForceStopBall()
+        {
+            ActorManager.Instance.ForceMoveAllBalls(launchPoint);
+           
         }
     }
 }
