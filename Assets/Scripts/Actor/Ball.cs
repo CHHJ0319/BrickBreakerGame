@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 namespace Actor
@@ -36,9 +35,14 @@ namespace Actor
         {
             int layer = collision.gameObject.layer;
 
-            if (layer == Utils.GameLayers.Wall || layer == Utils.GameLayers.Brick)
+            if (layer == Utils.GameLayers.Wall)
             {
                 canStopByBallStopper = true;
+            }
+            else if (layer == Utils.GameLayers.Brick)
+            {
+                canStopByBallStopper = true;
+                DataManager.Instance.AddSkillGauge();
             }
             else if (layer == Utils.GameLayers.BallStopper && canStopByBallStopper)
             {

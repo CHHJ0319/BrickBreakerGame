@@ -1,4 +1,5 @@
 using Item;
+using UI;
 using UnityEngine;
 
 public class UIManager : MonoBehaviour
@@ -31,6 +32,11 @@ public class UIManager : MonoBehaviour
     public void UpdateBreakScoreText(int score)
     {
         uiController.UpdateBreakScoreText(score);
+    }
+
+    public void UpdateSkillGauge(float value)
+    {
+        uiController.UpdateSkillGauge(value);
     }
 
     public void SetDimOverlay(bool isActive)

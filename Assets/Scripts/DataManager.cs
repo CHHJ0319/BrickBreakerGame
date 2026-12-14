@@ -8,6 +8,7 @@ public class DataManager : MonoBehaviour
     public bool IsRewardSelected { get; private set; }
 
     private int breakScore;
+    private float skillGauge;
 
     private void Awake()
     {
@@ -23,6 +24,10 @@ public class DataManager : MonoBehaviour
     public void Initialize()
     {
         breakScore = 0;
+        UIManager.Instance.UpdateBreakScoreText(breakScore);
+
+        skillGauge = 0f;
+        UIManager.Instance.UpdateSkillGauge(skillGauge);
     }
 
     public void AddBreakScore(int score = 1)
@@ -31,24 +36,47 @@ public class DataManager : MonoBehaviour
         UIManager.Instance.UpdateBreakScoreText(breakScore);
     }
 
+    public void AddSkillGauge(float gauge = 1)
+    {
+        skillGauge += gauge;
+        UIManager.Instance.UpdateSkillGauge(skillGauge);
+    }
+
     public void InitializeRewardItems()
     {
         IsRewardSelected = false;
 
         ItemData[] items =
         {
-            CreateDoubleDamageBallsItem(5),
-            CreateDoubleDamageBallsItem(2),
+            CreateNormalBallsItem(5),
+            CreateSkillCrystal(),
             CreateDoubleDamageBallsItem(3)
         };
 
         UIManager.Instance.InitializeItems(items);
     }
 
+    public void OnRewardSelected()
+    {
+        IsRewardSelected = true;
+    }
+
+    private ItemData CreateNormalBallsItem(int count)
+    {
+        return new ItemData(
+            $"Normal\nBall x{count}",
+            $"Gain {count} balls.",
+            () =>
+            {
+                ActorManager.Instance.CreateBalls(Actor.BallType.Double, count);
+            }
+        );
+    }
+
     private ItemData CreateDoubleDamageBallsItem(int count)
     {
         return new ItemData(
-            $"Double\nDamage\n{count} Balls",
+            $"Double\nDamage\nBall x{count}",
             $"Gain {count} balls that deal double damage.",
             () =>
             {
@@ -57,8 +85,15 @@ public class DataManager : MonoBehaviour
         );
     }
 
-    public void OnRewardSelected()
+    private ItemData CreateSkillCrystal()
     {
-        IsRewardSelected = true;
+        return new ItemData(
+            $"Skill Crystal",
+            $"A mysterious crystal that restores skill gauge.",
+            () =>
+            {
+                
+            }
+        );
     }
 }

@@ -7,11 +7,15 @@ namespace UI
 {
     public class UIController : MonoBehaviour
     {
-        public TextMeshProUGUI turnText;
-        public TextMeshProUGUI scoreText;
-        public Image dimOverlay;
-        public Transform itemSelectionPanel;
+        [SerializeField] private TextMeshProUGUI turnText;
+        [SerializeField] private TextMeshProUGUI scoreText;
+
+        [SerializeField] private Image dimOverlay;
+
+        [SerializeField] private Transform itemSelectionPanel;
         [SerializeField] private ItemView[] itemViews;
+
+        [SerializeField] private UI.SkillGaugePanel skillGaugePanel;
 
         private void Start()
         {
@@ -26,6 +30,11 @@ namespace UI
         public void UpdateBreakScoreText(int score)
         {
             scoreText.text = $"Score: {score}";
+        }
+
+        public void UpdateSkillGauge(float value)
+        {
+            skillGaugePanel.UpdateGauge(value);
         }
 
         public void SetDimOverlay(bool isActive)
