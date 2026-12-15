@@ -11,6 +11,16 @@ namespace Actor.Player
         private Vector3 targetPoint;
         private Vector3 launchPoint;
 
+        private readonly float[] lanePositions =
+        {
+            -2.12f,
+            -1.27f,
+            -0.42f,
+             0.42f,
+             1.27f,
+             2.12f
+        };
+
         protected override void Awake()
         {
             base.Awake();
@@ -51,14 +61,12 @@ namespace Actor.Player
             if (inputHandler.IsDragging)
             {
                 isAiming = true;
-                //SetAimVisible(true);
                 UpdateAiming();
                 UpdateRotaion();
             }
             else
             {
                 isAiming = false;
-                //SetAimVisible(false);
             }
         }
 
@@ -71,7 +79,7 @@ namespace Actor.Player
             );
 
             Vector3 targetPosition = actorController.GetPosition();
-            targetPosition.x = worldPoint.x;
+            targetPosition.x = GetNearestLane(worldPoint.x);
 
             actorController.Move(targetPosition, false);
         }
@@ -155,6 +163,25 @@ namespace Actor.Player
         {
             ActorManager.Instance.ForceMoveAllBalls(launchPoint);
            
+        }
+
+        private float GetNearestLane(float x)
+        {
+            float nearest = lanePositions[0];
+            float minDistance = Mathf.Abs(x - nearest);
+
+            foreach (float lane in lanePositions)
+            {
+                float distance = Mathf.Abs(x - lane);
+
+                if (distance < minDistance)
+                {
+                    minDistance = distance;
+                    nearest = lane;
+                }
+            }
+
+            return nearest;
         }
     }
 }
